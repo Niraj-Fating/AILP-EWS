@@ -1,0 +1,16 @@
+,Value
+Event,Irshalwadi landslide
+Event date,2023-07-19
+Verified coordinates,"18.9339, 73.2358"
+Pre-event composite,2023-02-01 to 2023-05-15 (69 scenes)
+Post-event composite,2024-02-01 to 2024-05-15 (78 scenes)
+dNDVI threshold,0.25
+Scar patches (near event),3
+Total scar area (ha),1.91
+Distance range (km),0.13-0.23
+Mean NDVI before (scar),0.515
+Mean NDVI after (scar),0.148
+NDVI drop (scar),0.368
+NDVI shift (whole AOI),0.043
+Background patches,5
+Background area (ha),0.73

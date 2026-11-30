@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+env/
+venv/
+.venv/
+
+# Environment & Secrets
+.env
+.streamlit/secrets.toml
+
+# Large output files (keep CSVs, skip big binary/parquet)
+outputs/forecast_scored.parquet
+outputs/forecast_features*.parquet
+outputs/forecast_domain.parquet
+outputs/roads_major.gpkg
+outputs/final_models.pkl
+outputs/shap_values.pkl
+outputs/cv_results*.pkl
+outputs/calibrators.pkl
+outputs/*.html
+outputs/FINAL_SUBMISSION/final_models.pkl
+outputs/FINAL_SUBMISSION/*.html
+
+# Keep these small outputs
+!outputs/streamlit_app/
+!outputs/streamlit_app/*.csv
+!outputs/FINAL_SUBMISSION/README.txt
+!outputs/FINAL_SUBMISSION/backtest_by_year.csv
+!outputs/FINAL_SUBMISSION/dndvi_scar_*.geojson
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit cache
+.streamlit/cache/
+
+# Notebook API query cache & large raw geojson
+cache/
+gem_active_faults.geojson

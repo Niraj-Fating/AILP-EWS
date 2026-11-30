@@ -1,0 +1,7 @@
+model,full,no_road,physical_only
+RandomForest,0.865,0.776,0.674
+XGBoost,0.875,0.789,0.682
+SVM,0.861,0.773,0.701
+DecisionTree,0.798,0.732,0.602
+KNN,0.819,0.763,0.665
+LogisticRegression,0.864,0.761,0.67

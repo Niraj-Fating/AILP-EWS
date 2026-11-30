@@ -1,0 +1,10 @@
+feature_set,model,ROC_AUC
+full,RandomForest,0.865
+full,XGBoost,0.875
+full,SVM,0.861
+no_road,RandomForest,0.776
+no_road,XGBoost,0.789
+no_road,SVM,0.773
+physical_only,RandomForest,0.674
+physical_only,XGBoost,0.682
+physical_only,SVM,0.701

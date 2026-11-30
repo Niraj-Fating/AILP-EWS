@@ -1,0 +1,10 @@
+,Value
+Total cells assessed,6261
+High-risk cells flagged,6131
+Percent of assessed area flagged,97.9%
+Mean hazard probability,0.556
+Median hazard probability,0.493
+Minimum hazard probability,0.434
+Maximum hazard probability,0.929
+Mean elevation of flagged cells (m),1792
+Mean slope of flagged cells (deg),55

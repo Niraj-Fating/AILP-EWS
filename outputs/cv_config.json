@@ -1,0 +1,8 @@
+{
+  "schemes": {
+    "spatial_10km": "fold",
+    "spatial_25km": "fold_25km",
+    "spatial_50km": "fold_50km"
+  },
+  "primary": "spatial_25km"
+}

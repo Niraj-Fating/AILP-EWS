@@ -1,0 +1,57 @@
+name: 🏔️ Daily Landslide Alert
+
+on:
+  schedule:
+    # Runs every day at 06:00 UTC (11:30 AM IST)
+    - cron: '0 6 * * *'
+
+  # Allow manual trigger from GitHub Actions UI
+  workflow_dispatch:
+    inputs:
+      force_alert:
+        description: 'Force send alert even if below threshold?'
+        required: false
+        default: 'false'
+
+jobs:
+  run-alert:
+    name: Run Landslide Risk Check & Alert
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── 1. Checkout repo ─────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Set up Python 3.11 ────────────────────────────────
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      # ── 3. Install dependencies ──────────────────────────────
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install requests pandas python-dotenv supabase
+
+      # ── 4. Run the alert bot ─────────────────────────────────
+      - name: Run Telegram Alert Bot
+        env:
+          TELEGRAM_BOT_TOKEN:    ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:      ${{ secrets.TELEGRAM_CHAT_ID }}
+          SUPABASE_URL:          ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY:     ${{ secrets.SUPABASE_ANON_KEY }}
+          ALERT_SCORE_THRESHOLD: "0.80"
+          ALERT_RAIN_THRESHOLD_MM: "50"
+        run: |
+          python alerts/telegram_bot.py
+
+      # ── 5. Report status ─────────────────────────────────────
+      - name: Job Summary
+        if: always()
+        run: |
+          echo "## 🏔️ Landslide Alert Run" >> $GITHUB_STEP_SUMMARY
+          echo "- **Date:** $(date -u '+%d %b %Y %H:%M UTC')" >> $GITHUB_STEP_SUMMARY
+          echo "- **Status:** ${{ job.status }}" >> $GITHUB_STEP_SUMMARY
